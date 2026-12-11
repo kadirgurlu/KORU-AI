@@ -1,0 +1,26 @@
+KORU-AI — Aşama 7.3D Tam Teknik Doğrulama
+===========================================
+
+1. koru_stage73_core.py dosyasını AYNEN KORUYUN; bu bir ortak Python modülüdür.
+   Ayrı çalıştırmanız veya Run All uygulamanız gerekmez.
+2. Bu paketteki iki .ipynb dosyasını şu klasöre kopyalayın:
+   C:\path\to\KORU-AI\notebook
+3. İlk önce 18a_HAM10000_Asama7_3D_Tam_Teknik_Dogrulama.ipynb,
+   daha sonra 18b_DeepDRiD_Asama7_3D_Tam_Teknik_Dogrulama.ipynb açın.
+4. Python 3.13.14 kernel seçili olsun; Run All çalıştırın.
+5. HAM10000: 1532 doğrulama görüntüsü, politika içindeki üç modelin
+   her biri => 4596 gerçek görüntü-model çıkarımı.
+   DeepDRiD: 237 doğrulama görüntüsü, CLAHE P2 => 237 çıkarım.
+6. Yeni çıktı klasörleri:
+   results/stage7_3_fullcheck/ham10000/
+   results/stage7_3_fullcheck/deepdrid/
+7. Her veri seti için şu üç dosyayı paylaşın:
+   stage73d_full_checkpoint_reproduction_audit.csv
+   stage73d_full_audit_summary.json
+   stage73d_full_routing_counts.csv
+8. Herhangi bir REVIEW, mismatch veya hata görürseniz otomatik devam etmeyin.
+   Eski sonuçları ve kilitlenmiş politika dosyasını değiştirmeyin.
+
+Not: Sadece önceki Aşama 7.3 politika dosyaları ve VAL verileri kullanılır.
+TEST verisi okunmaz. Yeni model eğitilmez. Model veya yöntem seçilmez.
+PASS bir teknik tutarlılık statüsüdür; klinik güvenlik veya bağımsız test başarısı değildir.

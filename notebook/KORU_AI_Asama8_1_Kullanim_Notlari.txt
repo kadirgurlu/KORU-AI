@@ -1,0 +1,30 @@
+KORU-AI — AŞAMA 8.1 / GÖRSEL KARŞILAŞTIRMA
+
+KURULUM
+1. ZIP'teki 19a, 19b notebook'larını mevcut KORU-AI/notebook klasörüne kopyalayın.
+2. `koru_stage73_core.py` dosyası zaten aynı klasörde bulunmalı, DEĞİŞTİRMEYİN.
+3. 19a'yı açın -> Python 3.13.14 -> ilk hücrede PROJECT_ROOT doğrulayın -> Run All.
+4. Önce sonuçlardaki image_id / kalite grubu / P0 vs ön işleme görsellerini inceleyin.
+5. 19b'yi aynı biçimde çalıştırın.
+
+KAYNAKLAR / GERİYE DÖNÜK UYUMLULUK
+- Yalnızca var olan *_val_manifest.csv ve validation_quality_groups.csv.
+- Stage 7.3 frozen policy okunur, ASLA değişmez.
+- Görsel yeniden işleme işlevleri Stage6/7.3 ile tutarlıdır; HAM hair removal kodu
+  Stage6 deney notebook'undan; DeepDRiD LAB renk normalizasyonu maskesi Stage6'dan alınmıştır.
+- Model checkpoint'leri okunmaz, eğitim veya inference yapılmaz. Test verisi okunmaz.
+
+DOSYALAR
+results/stage8_1/ham10000/ ve results/stage8_1/deepdrid/
+  - stage81_visual_sample_manifest.csv: seçilen 12 VAL görüntüsü
+  - policy_pairs/*.png: P0 ile kilitli yönlendirme işleminin yan yana panoları
+  - method_galleries/*.png: aynı görüntüde birden fazla yöntem
+  - stage81_parameter_grid_*.png: P1 P2 P3; Gamma D1 D2 D3
+  - HAM için stage81_hair_candidate_mask_*.png: kıl aday maskesi
+  - stage81_expert_review_BLANK_template.csv: boş klinik kontrol şablonu
+  - stage81_visual_summary.json: kaynak dosya parmak izleri ve bilimsel sınır
+
+UYARI: Orijinal panolardaki P0 görüntüleri Stage6 ile aynı biçimde yeniden boyutlandırılmış
+ve letterbox eklenmiş model girdileridir. 'Klinik kanıt' değildir.
+Kıl giderme maskeleri lezyon içindeki pigment ağlarını yanlışlıkla işaretleyebilir.
+Stage8.1 görsel inceleme, Stage8.2 nicel analiz ve Stage8.3 uzman değerlendirmesine hazırlıktır.

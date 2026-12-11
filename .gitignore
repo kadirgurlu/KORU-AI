@@ -1,0 +1,38 @@
+
+# Tıbbi görüntü veri setleri
+/HAM10000/
+/DeepDRiD/
+
+# Model ağırlıkları
+/models/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Büyük deney dosyaları ve veri ayrımları
+/results/
+/splits/
+
+# ZIP ve diğer arşivler
+*.zip
+*.rar
+*.7z
+
+# Python geçici dosyaları
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Gizli bilgiler ve yerel ayarlar
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Jupyter geçici dosyaları
+*.log

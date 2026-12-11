@@ -1,0 +1,11 @@
+KORU-AI AŞAMA 7.3 (ÇALIŞTIRMA NOTLARI)
+
+1) Üç dosyayı birden C:\path\to\KORU-AI\notebook klasörüne kopyalayın.
+2) Önce 17a_HAM10000_Asama7_3_Butunlesik_Cikarim.ipynb dosyasını açıp Run All.
+3) 17a tamamlanınca 17b_DeepDRiD_Asama7_3_Butunlesik_Cikarim.ipynb dosyasını açıp Run All.
+4) İlk aşamada her veri seti için 12 VAL görüntüsü kullanılır ve gerçek checkpoint çıkarımı yapılır. Eğitim veya test kullanılmaz.
+5) Politikalar sonuç/stage7_3/{dataset}/stage73_frozen_research_policy.json altında ilk kez yazılır; sonraki çalıştırmalar uyumsuz kayıt varsa hata verir.
+6) Checkpoint dosyaları models/stage6_* altındaki önceki eğitimin dosyalarıdır; eksikse otomatik eğitim yapılmaz.
+7) Her notebook sonunda stage73_checkpoint_reproduction_audit.csv ve stage73_image_to_model_smoke.csv sonuçlarını inceleyin.
+8) Şimdilik kişisel hasta görüntüsü kullanmayın. Test karşılaştırması bir sonraki kontrollü aşamadadır.
+9) 7.2C OOF sayıları zaten tekrar kullanılmış VAL üzerindedir. 7.3 bu sayılara yeni başarı iddiası eklemez; teknik tutarlılık ve uçtan uca görüntü işleme gösterir.

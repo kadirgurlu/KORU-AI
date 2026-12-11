@@ -1,0 +1,12 @@
+KORU-AI Aşama 7.2C — KULLANIM ve YORUM SINIRLARI
+
+1) 16a ve 16b .ipynb dosyalarını C:\path\to\KORU-AI\notebook içine koyun.
+2) Önce 16a HAM10000 notebook'unu açın; PROJECT_ROOT ve DATASET kontrol edin; Run All çalıştırın.
+3) results/stage7_2c/ham10000/ dizinine yeni CSV, PNG ve JSON dosyaları kaydedilir.
+4) Aynı işlemi 16b DeepDRiD için tekrarlayın.
+5) Önceki results/stage7_quality, stage7_selection ve stage7_2b dosyaları DEĞİŞTİRİLMEZ.
+6) GPU ve MobileNetV2 yeniden eğitimi gerekmez; tüm model olasılık CSV'leri önceki adımlardan okunur.
+7) Gerekli: tüm 51 sabit modelin val_predictions.csv dosyaları; P0 val tahmin CSV'leri; stage7_quality/validation_quality_groups.csv; stage7_selection/oof_adaptive_validation_predictions.csv; stage7_2b/sensitivity_oof_predictions.csv.
+8) ÖNEMLİ: Aşama 6 checkpoint/epoch seçimleri mevcut VAL setinde yapıldı. 7.2C OOF karşılaştırması bilimsel olarak bağımsız test değildir. Yeni metrikler jüri/tez raporuna nihai bağımsız test gibi alınmamalıdır.
+9) Politika optimizasyonu değerlendirme fold'unun etiketlerini kullanmaz; yine de geçmiş 7.2B sonuçları görülmüş olduğundan bunlar tekrarlanmış validation geliştirme deneyleridir.
+10) Full-VAL JSON taslağı Stage 7.3 için otomatik kullanılmamalıdır. Klinik koruma kuralları klinik olarak doğrulanmış değildir.

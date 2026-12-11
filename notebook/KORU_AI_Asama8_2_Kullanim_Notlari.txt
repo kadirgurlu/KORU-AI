@@ -1,0 +1,29 @@
+KORU-AI | Aşama 8.2 — Nicel görüntü değişim analizi
+
+DOSYALAR
+- 20a_HAM10000_Asama8_2_Nicel_Goruntu_Degisim_Analizi.ipynb
+- 20b_DeepDRiD_Asama8_2_Nicel_Goruntu_Degisim_Analizi.ipynb
+
+KURULUM
+Her iki notebook'u KORU-AI/notebook/ içine koyun. Mevcut koru_stage73_core.py dosyasını değiştirmeyin. Python ortamında numpy, pandas, opencv-python, pillow, matplotlib, scikit-image, torch, torchvision kurulu olmalı.
+
+ÇALIŞTIRMA
+Önce 20a HAM10000, ardından 20b DeepDRiD -> Python kernel -> Run All. Varsayılan Windows proje yolu: C:\path\to\KORU-AI.
+
+KAPSAM
+Dondurulmuş yönlendirme politikasının görsel etkisi TAM VALIDATION'da: HAM 1532, retina 237 görüntü. Diğer yöntemler ve farklı P seviyeleri sınırlı / önceden tanımlanmış alt örneklemde (HAM 96 / 24, retina 60 / 12). Bu seçim sonuçları tüm VAL popülasyonunun yönteme özgü ortalaması olarak yorumlanmaz.
+
+TEMEL DOSYALAR
+- stage82_quantitative_summary.json
+- stage82_policy_route_summary.csv
+- stage82_policy_quality_subgroup_summary.csv
+- stage82_method_summary.csv
+- stage82_level_summary.csv
+- stage82_policy_cluster_bootstrap.csv
+- stage82_errors.csv
+- stage82_method_metric_comparison.png
+- stage82_policy_distributions.png
+- stage82_roi_mask_example.png
+
+KRİTİK UYARILAR
+SSIM, PSNR, ΔE76 ve Canny kenar metrikleri klinik yapı korunumu ölçütü DEĞİLDİR. ROI P0 görüntüsünden teknik maskeyle çıkarılır; lezyon/optik sinir/retina klinik segmentasyonu değildir. Maskelenmiş PSNR=+inf eş görüntü demektir; ortalamalarda bu değerler ayrı raporlanmalıdır. Kullanılan VALIDATION daha önce model seçimine katkıda bulunduğundan bağımsız test kanıtı değildir. Eski klasör ve test verilerine yazılmaz/okunmaz.

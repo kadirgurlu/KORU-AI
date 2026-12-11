@@ -1,0 +1,38 @@
+KORU-AI — AŞAMA 9.2 / NİHAİ KİLİTLİ TEST DEĞERLENDİRMESİ
+================================================================
+
+PAKET İÇERİĞİ
+- 22a_HAM10000_Asama9_2_Kilitli_Test_Degerlendirmesi.ipynb
+- 22b_DeepDRiD_Asama9_2_Kilitli_Test_Degerlendirmesi.ipynb
+- koru_stage92_eval.py (ORTAK MODÜL)
+
+KURULUM
+1. Yukarıdaki üç dosyayı C:\path\to\KORU-AI\notebook klasörüne yerleştir.
+2. DÜZELTİLMİŞ koru_stage91_protocol.py ve önceki koru_stage73_core.py yerinde KALSIN.
+3. Önce 22a, sonra 22b notebook'unu Python 3.13.14 kernel ile Run All çalıştır.
+4. TEST ilk kez bu aşamada açılır; testten parametre veya checkpoint seçilmez.
+5. Durum FINALIZED ise sonuç dosyalarını ve son tabloyu paylaş.
+
+GERÇEK TEST KAPSAMI
+- HAM10000: 1502 ayrılmış TEST görüntüsü, lesion_id bazlı grup bootstrap.
+- DeepDRiD: düzenlenmiş TEST manifestindeki (resmi validation kaynaklı) kullanılabilir görüntüler,
+  patient_id bazlı grup bootstrap. Hasta/eğitim/doğrulama/test çakışması denetlenir.
+- Sabit politika: HAM ColorNorm P1, DeepDRiD CLAHE P2.
+- KORU-AI: HAM ColorNorm P1 varsayılan + dark->illumination P1,
+  low contrast->CLAHE P1. DeepDRiD CLAHE P2 ile aynıdır.
+
+SIFIRDAN ÇALIŞTIRMA VE TEKRARLAMA
+- 9.1 stage91_protocol_LOCKED.json ve önceki checkpoint/çekirdek kaynak hash'leri doğrulanır.
+- Çıktı results/stage9_evaluation/{ham10000,deepdrid}/ altına yazılır.
+- Tamamlanan nihai değerlendirme tekrar çalıştırılmaz.
+- Yarım kalırsa önbellek kaynak kimlikleri kontrol edilerek devam edilir.
+- 2000 eşleştirilmiş küme/grup bootstrap; aralıklar betimleyicidir.
+
+BİLİMSEL SINIRLILIK
+- Eski baseline test sonuçları daha önce görüntülendi: 'tamamen kör' diye yazılmayacak.
+- Model ve politika seçimleri daha önce VAL'e dayanır; TEST'te yeni optimizasyon YOK.
+- HAM lezyon ayrımı hastaların tamamen bağımsız olduğunu garanti etmez.
+- Klinik uzman 8.3 henüz yapılmadı; klinik güvenlik iddiası YOK.
+- DeepDRiD sabit ve KORU-AI AYNI tahmin mekanizmasıdır, ayrı kazanım göstermez.
+
+NOT: Python dosyasının gerçek adı koru_stage92_eval.py olmalı; ".py.py" olmamalı.

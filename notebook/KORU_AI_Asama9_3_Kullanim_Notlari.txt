@@ -1,0 +1,40 @@
+KORU-AI — AŞAMA 9.3 KULLANIM NOTLARI
+
+KONU
+Aşama 9.2 kilitli test tahminleri üzerinden sınıf bazlı hata, kritik eşik ve bootstrap incelemesi.
+Yeni model eğitimi, görüntü okuma, yeniden çıkarım, model/eşik seçimi YOK.
+
+KURULUM
+1. 23a_*.ipynb, 23b_*.ipynb ve koru_stage93_analysis.py dosyalarını aynı
+   C:\path\to\KORU-AI\notebook klasörüne kopyala.
+2. koru_stage73_core.py, koru_stage91_protocol.py ve koru_stage92_eval.py dosyalarını değiştirme.
+3. Aşama 9.2'deki iki sonuç klasörünü, stage92_FINALIZED.json kayıtlarını veya
+   9.1 protokol kilitlerini değiştirme ya da yeniden üretme.
+4. Önce 23a (HAM10000) notebook'unu aç; mevcut Python kernel'ini seç ve Run All yap.
+5. Sonra 23b (DeepDRiD) notebook'unu aynı şekilde çalıştır.
+6. İki yeni çıktı klasörü:
+   results\stage9_analysis\ham10000
+   results\stage9_analysis\deepdrid
+
+GEREKLİ BAĞIMLILIKLAR
+pandas, numpy, matplotlib, scikit-learn (mevcut Aşama 9.2 ortamında bulunuyor).
+PyTorch, torchvision, scikit-image, görüntü dosyası veya GPU bu aşamada gerekmez.
+
+ÖNEMLİ ÇIKTILAR
+stage93_correctness_transitions.csv : P0/fixed/KORU-AI doğru-yanlış geçişleri
+stage93_classwise_metrics.csv       : her sınıfın TP/FN/FP/precision/recall/F1 ölçümleri
+stage93_class_recall_bootstrap_exploratory.csv : keşifsel 2000 grup bootstrap aralıkları
+stage93_discordant_cases.csv        : yalnızca farklı tahmin üretilmiş görüntü kimlikleri
+stage93_route_diagnostics_exploratory.csv : mevcut dondurulmuş yönlendirme grupları
+stage93_melanoma_error_transitions.csv (yalnız HAM10000)
+stage93_dr_threshold_metrics.csv, stage93_dr_threshold_transitions.csv,
+stage93_grade_error_analysis.csv (yalnız DeepDRiD)
+stage93_academic_summary.md         : bilimsel yazım için Türkçe tablo ve sınırlılık metni
+stage93_analysis_summary.json       : tamamlanma ve kaynak bütünlüğü kaydı
+
+BİLİMSEL SINIR
+Bu aşamada test sonuçları tekrar kullanılarak açıklayıcı/keşifsel karşılaştırmalar
+üretilir. Başarı artışı ileri sürmek için ayrı yeni test ya da klinik doğrulama yoktur.
+HAM10000 ayrımı lezyon bazlıdır; hasta bağımsızlığı garantilenmez.
+DeepDRiD'de CLAHE P2 ve KORU-AI aynı tahminlere sahiptir; ayrı iki kazanım değildir.
+Ek bootstrap aralıkları çoklu hipotez ve yöntem seçimi yanlılığını ortadan kaldırmaz.

@@ -1,0 +1,37 @@
+KORU-AI — AŞAMA 9.1 / PROTOKOL KİLİTLEME
+==========================================
+
+Paket: 21a HAM10000, 21b DeepDRiD, koru_stage91_protocol.py
+
+KURULUM
+1) ÜÇ DOSYANIN TAMAMINI C:\path\to\KORU-AI\notebook
+   klasörüne kopyalayın. Önceki koru_stage73_core.py dosyası yerinde kalsın.
+2) Önce 21a notebook'unu Python 3.13 kernelinde Run All çalıştırın.
+3) stage91_readiness_report.json ve çıktının son hücrelerini inceleyin.
+4) 21b notebook'unu aynı şekilde çalıştırın.
+5) Hata varsa çözmeden 9.2'ye geçmeyin. Politika ve checkpoint dosyalarını DÜZENLEMEYİN.
+
+OKUNANLAR (TEST HARİÇ)
+- splits/baseline_prepared/*_train_manifest.csv, *_val_manifest.csv
+- results/stage7_3/*/stage73_frozen_research_policy.json
+- results/stage7_3_fullcheck/*/stage73d_full_audit_summary.json
+- results/stage7_quality/*/train_only_quality_thresholds.json
+- trusted P0 ve sabit/yönlendirmeli model checkpoint metadata + dosya SHA
+- 7.3 ortak modül, HAM train renk referansı
+
+KAYIT: results/stage9_protocol/ham10000/ ve deepdrid/
+Orijinal modeller / sonuçlar / TEST dosyaları değiştirilmez.
+
+UYARI / BİLİMSEL KAPSAM
+- Hem HAM hem DeepDRiD için eski baseline TEST sonuçları geçmişte görülmüştü.
+- Geliştirme ve checkpoint seçiminde VAL tekrar tekrar kullanıldı.
+- HAM 7.3D audit: REVIEW (3 kullanılmayan yardımcı model sınıf farkı).
+- DeepDRiD 7.3D audit: PASS.
+- DeepDRiD KORU-AI politikası CLAHE P2 sabit modelinin aynısıdır; ayrı
+  modelmiş gibi üstünlük iddia edilemez.
+- Klinik uzman 8.3 değerlendirmesi ertelendi.
+- 9.1 TEST açmaz; 9.2 ve 9.3 için daha sonraki kontrollü protokol gerekir.
+
+YENİDEN ÇALIŞTIRMA
+Aynı kaynaklar varsa eski kilit tekrar kullanılabilir. Farklı kaynak veya
+checkpoint tespit edilirse hata verir; üstüne yazmaz.
